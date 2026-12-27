@@ -1,10 +1,21 @@
-# CODECONVERT AI
+# CodeConvert AI
 
-**Universal multi-language programming code converter, explainer, and comparison studio** built with React 19, Vite, Monaco Editor, Framer Motion, Lucide React, and Vercel-compatible serverless functions.
+Convert a program into several languages and compare the results side by side. The React interface uses Monaco for editing, with separate panels for explanations, warnings and expected output.
 
-Write or paste code in **any of 13 supported languages**, select one or multiple targets (defaults: **C** and **C++**), and receive equivalent code in separate syntax-highlighted Monaco panels with explanations, warnings, expected output traces, copy, expand, regenerate, and file download controls.
+[Run locally](#local-development) · [Configure a provider](#environment-variables) · [Explore the source](#project-structure)
 
----
+## Try a conversion
+
+1. Select **Binary Search** from the example programs.
+2. Choose C and C++ as targets, then compare the loop bounds and return values.
+3. Switch to another language or open the explanation to inspect the same algorithm from a different angle.
+
+| Mode | What you can do | Setup |
+| --- | --- | --- |
+| Demo | Compare eight curated examples in 13 languages | No provider key needed |
+| Configured provider | Convert or explain your own input | Configure a hosted provider, local Ollama or a compatible endpoint |
+
+Keep keys in server-side settings. Only submit code you have permission to share with the selected provider. Review and test generated code before relying on its output.
 
 ## Supported Languages (13)
 
@@ -29,14 +40,14 @@ Write or paste code in **any of 13 supported languages**, select one or multiple
 ## Key Features
 
 - **Main Code Converter**: Auto-detect source language with confidence score + manual override, large locally bundled Monaco editor, Paste / Clear / Sample buttons, searchable multi-select target picker with checkboxes, Select All / Clear Selection / quick presets, live progress bar, independent Grid & Tabs output panels, Expand fullscreen editor modal, Regenerate per target, Copy & Download with correct file extensions (`Main.java`, `Program.cs`, `main.cpp`, etc.).
-- **Real Configurable AI Backend**: Serverless routes in `api/` (`GET /api/health`, `POST /api/convert`, `POST /api/explain`) supporting:
+- **Provider options**: Serverless routes in `api/` (`GET /api/health`, `POST /api/convert`, `POST /api/explain`) supporting:
   - Google **Gemini** (`GEMINI_API_KEY`)
   - **OpenAI** (`OPENAI_API_KEY`)
   - **Anthropic Claude** (`ANTHROPIC_API_KEY`)
   - **OpenRouter** (`OPENROUTER_API_KEY`)
   - Local **Ollama** (`AI_PROVIDER=ollama`)
   - Any custom OpenAI-compatible API (`AI_PROVIDER=custom`, `AI_API_KEY`, `AI_BASE_URL`)
-- **Honest Local Demo Mode**: When no API key is configured, demo mode is **explicitly labelled** and serves verified, hand-crafted implementations for the **8 curated Example Programs across all 13 languages** (104 runnable snippets). It **refuses to fake conversions** for arbitrary custom code and displays clear setup guidance instead.
+- **Local demo mode**: When no API key is configured, demo mode is **explicitly labelled** and serves verified, hand-crafted implementations for the **8 curated Example Programs across all 13 languages** (104 runnable snippets). Custom input requires a configured provider.
 - **Security by Design**:
   - Secret API keys remain strictly inside server-side environment variables (never prefixed with `VITE_`, never sent to browser JS).
   - Never executes user-submitted code on the server.
@@ -52,7 +63,7 @@ Write or paste code in **any of 13 supported languages**, select one or multiple
 - Node.js **18+** (tested on Node 24)
 - npm **9+**
 
-### Exact Commands
+### Install, run and check
 
 ```bash
 # 1. Install dependencies
